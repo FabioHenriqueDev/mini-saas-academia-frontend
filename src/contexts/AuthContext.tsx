@@ -1,15 +1,15 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
 import type { ReactNode } from "react";
+import { requestMe } from "../services/me/me";
 
 
-type User = {
-  id: number;
+export type User = {
   name: string;
   email: string;
   personal: boolean;
 };
 
-type LoginData = {
+type SignInData = {
   token: string;
   user: User;
 };
@@ -18,50 +18,57 @@ type AuthContextType = {
   token: string | null;
   user: User | null;
   autenticado: boolean;
-  signIn: (data: LoginData) => void;
+  loading: boolean;
+  signIn: (data: SignInData) => void;
   signOut: () => void;
 };
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-function tokenExpirado(token: string): boolean {
-  try {
-    const payload = JSON.parse(atob(token.split(".")[1]));
-    return payload.exp * 1000 < Date.now();
-  } catch {
-    return true;
-  }
-}
-
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => localStorage.getItem("token"));
-  const [user, setUser] = useState<User | null>(() => {
-    const salvo = localStorage.getItem("user");
-    return salvo ? JSON.parse(salvo) : null;
-  });
+  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null);
 
   const signOut = useCallback(() => {
     localStorage.removeItem("token");
-    localStorage.removeItem("user");
     setToken(null);
     setUser(null);
   }, []);
 
-  const signIn = useCallback((data: LoginData) => {
-    localStorage.setItem("token", data.token);
-    localStorage.setItem("user", JSON.stringify(data.user));
-    setToken(data.token);
-    setUser(data.user);
+  const signIn = useCallback(({ token, user }: SignInData) => {
+    console.log(user)
+    localStorage.setItem("token", token);
+    setToken(token);
+    setUser(user);
   }, []);
 
   useEffect(() => {
-    if (token && tokenExpirado(token)) signOut();
-  }, [token, signOut]);
+    async function loadUser() {
+      if (!token) {
+        signOut();
+        setLoading(false);
+        return;
+      }
 
-  const autenticado = !!token && !tokenExpirado(token);
+      try {
+        const me = await requestMe(token);
+        setUser({ name: me.name, personal: me.personal, email: me.email});
+      } catch (err: any) {
+        if (err?.status === 401) signOut();
+      } finally {
+        setLoading(false);
+      }
+    }
 
+  loadUser();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, []);
+
+  const autenticado = !!token && !!user;
+  
   return (
-    <AuthContext.Provider value={{ token, user, autenticado, signIn, signOut }}>
+    <AuthContext.Provider value={{ token, user, autenticado, loading, signIn, signOut }}>
       {children}
     </AuthContext.Provider>
   );

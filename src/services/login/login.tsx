@@ -4,12 +4,7 @@ type LoginPayload = {
 }
 interface LoginResponse {
   token: string;
-  user: {
-    id: string;
-    name: string;
-    email: string;
-    personal: boolean;
-  };
+  expiresIn: string
 }
 
 export async function requestLogin(payload: LoginPayload): Promise<LoginResponse> {

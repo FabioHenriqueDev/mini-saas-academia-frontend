@@ -1,0 +1,593 @@
+.exercise-editor__content {
+  width: min(100%, 1320px);
+}
+
+.exercise-editor__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 5vh, 58px);
+}
+
+.exercise-editor__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  color: #d4d4d4;
+  background: rgba(5, 5, 5, 0.62);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.exercise-editor__status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.8);
+}
+
+.exercise-editor__header h1 {
+  margin: 20px 0 10px;
+  color: #fff;
+  font-size: clamp(34px, 5vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 1.05;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.44);
+}
+
+.exercise-editor__header p {
+  max-width: 580px;
+  margin: 0;
+  color: #a3a3a3;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.exercise-editor__header-note {
+  flex: 0 0 auto;
+  padding-bottom: 5px;
+  color: #737373;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+}
+
+.exercise-editor__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.exercise-editor__panel,
+.exercise-editor__preview {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(124, 45, 18, 0.12), transparent 48%),
+    linear-gradient(145deg, rgba(18, 18, 18, 0.9), rgba(7, 7, 7, 0.88));
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.exercise-editor__panel::before,
+.exercise-editor__preview::before {
+  position: absolute;
+  top: 0;
+  left: 10%;
+  width: 80%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(251, 146, 60, 0.32), transparent);
+  content: "";
+}
+
+.exercise-editor__panel {
+  padding: clamp(24px, 4vw, 38px);
+}
+
+.exercise-editor__panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.exercise-editor__panel-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(249, 115, 22, 0.24);
+  border-radius: 13px;
+  color: #fb923c;
+  background: rgba(249, 115, 22, 0.09);
+  box-shadow: 0 0 28px rgba(249, 115, 22, 0.08);
+}
+
+.exercise-editor__panel-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.8;
+}
+
+.exercise-editor__section-kicker {
+  color: #fb923c;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.exercise-editor__panel-heading h2 {
+  margin: 5px 0 3px;
+  color: #f5f5f5;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.exercise-editor__panel-heading p {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.exercise-editor__form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+  margin-top: 30px;
+}
+
+.exercise-editor__field {
+  min-width: 0;
+}
+
+.exercise-editor__field label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e5e5e5;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.exercise-editor__field input,
+.exercise-editor__field textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  outline: none;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.04);
+  font: inherit;
+  font-size: 13px;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.exercise-editor__field input {
+  min-height: 48px;
+}
+
+.exercise-editor__field textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.exercise-editor__field input::placeholder,
+.exercise-editor__field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.exercise-editor__field input:focus,
+.exercise-editor__field textarea:focus {
+  border-color: rgba(251, 146, 60, 0.65);
+  background: rgba(255, 255, 255, 0.055);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.exercise-editor__field input:focus-visible,
+.exercise-editor__field textarea:focus-visible,
+.exercise-editor__submit:focus-visible {
+  outline: 2px solid rgba(251, 146, 60, 0.8);
+  outline-offset: 3px;
+}
+
+.exercise-editor__character-count {
+  display: block;
+  margin-top: 6px;
+  color: #525252;
+  font-size: 10px;
+  text-align: right;
+}
+
+.exercise-editor__number-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.exercise-editor__number-wrap {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.exercise-editor__number-wrap:focus-within {
+  border-color: rgba(251, 146, 60, 0.65);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.12);
+}
+
+.exercise-editor__number-wrap > svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  color: #fb923c;
+  stroke-width: 1.8;
+}
+
+.exercise-editor__number-wrap input {
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: textfield;
+}
+
+.exercise-editor__number-wrap input::-webkit-inner-spin-button,
+.exercise-editor__number-wrap input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.exercise-editor__number-wrap input:focus {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.exercise-editor__number-wrap > span {
+  color: #737373;
+  font-size: 10px;
+}
+
+.exercise-editor__integration-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px solid rgba(249, 115, 22, 0.15);
+  border-radius: 9px;
+  color: #a3a3a3;
+  background: rgba(249, 115, 22, 0.045);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.exercise-editor__integration-note svg {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  margin-top: 1px;
+  color: #fb923c;
+}
+
+.exercise-editor__feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: -5px 0 0;
+  color: #fdba74;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.exercise-editor__feedback svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  margin-top: 1px;
+}
+
+.exercise-editor__submit {
+  position: relative;
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 1px solid rgba(251, 146, 60, 0.35);
+  border-radius: 999px;
+  color: #fff;
+  background:
+    radial-gradient(65% 65% at 50% 100%, rgba(251, 191, 36, 0.28), transparent 100%),
+    linear-gradient(100deg, #c2410c, #ea580c 55%, #d97706);
+  box-shadow:
+    0 8px 30px rgba(234, 88, 12, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: box-shadow 180ms ease, transform 180ms ease, filter 180ms ease;
+}
+
+.exercise-editor__submit:hover {
+  box-shadow:
+    0 10px 38px rgba(234, 88, 12, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.exercise-editor__submit svg {
+  position: absolute;
+  right: 19px;
+  width: 16px;
+  height: 16px;
+  opacity: 0.75;
+  transition: transform 180ms ease;
+}
+
+.exercise-editor__submit:hover svg {
+  transform: translateX(3px);
+}
+
+.exercise-editor__preview {
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  padding: 25px;
+}
+
+.exercise-editor__preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.exercise-editor__preview-index {
+  color: #525252;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 10px;
+}
+
+.exercise-editor__preview-mark {
+  position: relative;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  margin-top: auto;
+  border: 1px solid rgba(249, 115, 22, 0.22);
+  border-radius: 50%;
+  color: rgba(251, 146, 60, 0.86);
+  background:
+    radial-gradient(circle, rgba(249, 115, 22, 0.14), transparent 68%),
+    rgba(255, 255, 255, 0.018);
+  box-shadow: 0 0 44px rgba(249, 115, 22, 0.08);
+}
+
+.exercise-editor__preview-mark::before {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 50%;
+  content: "";
+}
+
+.exercise-editor__preview-mark svg {
+  width: 29px;
+  height: 29px;
+  stroke-width: 1.4;
+}
+
+.exercise-editor__preview-mark span {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f97316;
+  box-shadow: 0 0 12px rgba(249, 115, 22, 0.8);
+}
+
+.exercise-editor__preview-label {
+  margin-top: 25px;
+  color: #fb923c;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.exercise-editor__preview h2 {
+  margin: 9px 0 8px;
+  color: #f5f5f5;
+  font-size: clamp(19px, 2.2vw, 25px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+}
+
+.exercise-editor__preview-description {
+  display: -webkit-box;
+  overflow: hidden;
+  min-height: 42px;
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 11px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.exercise-editor__preview-stats {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 25px;
+  padding: 18px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.exercise-editor__preview-stats > div {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.exercise-editor__preview-stats span:not(.exercise-editor__preview-separator) {
+  color: #737373;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.exercise-editor__preview-stats strong {
+  color: #fff;
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.exercise-editor__preview-separator {
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.exercise-editor__preview-rule {
+  height: 1px;
+  margin: 18px 0 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.exercise-editor__preview-rule span {
+  display: block;
+  width: 28%;
+  height: 1px;
+  background: linear-gradient(90deg, #f97316, transparent);
+}
+
+.exercise-editor__preview-footnote {
+  color: #525252;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.exercise-editor__footnote {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: clamp(30px, 5vh, 48px);
+}
+
+.exercise-editor__footnote > span {
+  width: 25px;
+  height: 1px;
+  flex: 0 0 25px;
+  background: #f97316;
+  box-shadow: 0 0 10px rgba(249, 115, 22, 0.6);
+}
+
+.exercise-editor__footnote p {
+  margin: 0;
+  color: #8a8a8a;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.exercise-editor__footnote strong {
+  color: #d4d4d4;
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .exercise-editor__layout {
+    grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
+  }
+}
+
+@media (max-width: 760px) {
+  .exercise-editor__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .exercise-editor__header h1 {
+    margin-top: 16px;
+  }
+
+  .exercise-editor__header-note {
+    display: none;
+  }
+
+  .exercise-editor__layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .exercise-editor__panel {
+    padding: 23px 19px;
+  }
+
+  .exercise-editor__preview {
+    min-height: 300px;
+    padding: 22px;
+  }
+
+  .exercise-editor__preview-mark {
+    margin-top: 26px;
+  }
+}
+
+@media (max-width: 420px) {
+  .exercise-editor__number-fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exercise-editor__field input,
+  .exercise-editor__field textarea,
+  .exercise-editor__number-wrap,
+  .exercise-editor__submit,
+  .exercise-editor__submit svg {
+    transition: none;
+  }
+}
