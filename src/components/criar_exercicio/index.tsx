@@ -1,30 +1,124 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Check,
   Dumbbell,
+  IdCard,
   Layers3,
   Repeat2,
-  Sparkles,
 } from "lucide-react";
 import "./criar-exercicio.css";
+import { requestCreateExercise } from "../../services/createExercise/createExercise";
+import { useAuth } from "../../contexts/AuthContext";
+
+function formatCpf(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 11);
+
+  return digits
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d)/, "$1.$2")
+    .replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+}
+
+function isValidCpf(value: string) {
+  const cpf = value.replace(/\D/g, "");
+
+  if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false;
+
+  const calculateDigit = (length: number) => {
+    let total = 0;
+    for (let index = 0; index < length; index += 1) {
+      total += Number(cpf[index]) * (length + 1 - index);
+    }
+
+    const remainder = (total * 10) % 11;
+    return remainder === 10 ? 0 : remainder;
+  };
+
+  return (
+    calculateDigit(9) === Number(cpf[9]) &&
+    calculateDigit(10) === Number(cpf[10])
+  );
+}
 
 export default function CriarExercicio() {
+  const ctx = useAuth()
+  const [cpf, setCpf] = useState("");
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [series, setSeries] = useState("");
   const [repetitions, setRepetitions] = useState("");
   const [notice, setNotice] = useState("");
+  const [cpfError, setCpfError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isCreated, setIsCreated] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  useEffect(() => {
+    if (!isCreated) return;
+
+    const timeout = window.setTimeout(() => setIsCreated(false), 2600);
+    return () => window.clearTimeout(timeout);
+  }, [isCreated]);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(
-      "Dados validados. O salvamento será conectado ao backend posteriormente.",
-    );
+
+    if (!isValidCpf(cpf)) {
+      setCpfError("Informe um CPF válido.");
+      setNotice("");
+      return;
+    }
+
+    setCpfError("");
+
+    if (!ctx.token) {
+      setNotice("Sessão inválida. Faça login novamente.");
+      return;
+    }
+
+    const seriesNumber = Number(series);
+    const repetitionsNumber = Number(repetitions);
+
+    if (!Number.isInteger(seriesNumber) || seriesNumber < 1) {
+      setNotice("Informe uma quantidade válida de séries.");
+      return;
+    }
+
+    if (!Number.isInteger(repetitionsNumber) || repetitionsNumber < 1) {
+      setNotice("Informe uma quantidade válida de repetições.");
+      return;
+    }
+
+    try {
+      setIsSubmitting(true);
+      setIsCreated(false);
+      await requestCreateExercise(
+        {
+          cpf_user: cpf.replace(/\D/g, ""),
+          exercise_name: name.trim(),
+          description: description.trim(),
+          series: seriesNumber,
+          repetitions: repetitionsNumber,
+        },
+        ctx.token,
+      );
+
+      setNotice("Exercício criado com sucesso.");
+      setIsCreated(true);
+    } catch (error) {
+      setNotice(
+        error instanceof Error
+          ? error.message
+          : "Não foi possível criar o exercício.",
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function clearNotice() {
     if (notice) setNotice("");
+    if (isCreated) setIsCreated(false);
   }
 
   return (
@@ -75,6 +169,44 @@ export default function CriarExercicio() {
               onSubmit={handleSubmit}
               onChange={clearNotice}
             >
+              <div className="exercise-editor__field">
+                <label htmlFor="exercise-cpf">CPF do usuário</label>
+                <div
+                  className={`exercise-editor__cpf-wrap${cpfError ? " has-error" : ""}`}
+                >
+                  <IdCard aria-hidden="true" />
+                  <input
+                    id="exercise-cpf"
+                    name="cpf"
+                    type="text"
+                    inputMode="numeric"
+                    placeholder="000.000.000-00"
+                    value={cpf}
+                    onChange={(event) => {
+                      setCpf(formatCpf(event.target.value));
+                      setCpfError("");
+                    }}
+                    autoComplete="off"
+                    maxLength={14}
+                    aria-invalid={Boolean(cpfError)}
+                    aria-describedby={
+                      cpfError ? "exercise-cpf-error" : undefined
+                    }
+                    required
+                  />
+                  <span>CPF</span>
+                </div>
+                {cpfError && (
+                  <p
+                    className="exercise-editor__field-error"
+                    id="exercise-cpf-error"
+                    role="alert"
+                  >
+                    {cpfError}
+                  </p>
+                )}
+              </div>
+
               <div className="exercise-editor__field">
                 <label htmlFor="exercise-name">Nome do exercício</label>
                 <input
@@ -147,15 +279,9 @@ export default function CriarExercicio() {
                   </div>
                 </div>
               </div>
-
-              <p className="exercise-editor__integration-note">
-                <Sparkles aria-hidden="true" />
-                A integração para salvar o exercício será conectada ao backend.
-              </p>
-
               {notice && (
                 <p
-                  className="exercise-editor__feedback"
+                  className={`exercise-editor__feedback${isCreated ? " is-success" : ""}`}
                   role="status"
                   aria-live="polite"
                 >
@@ -164,20 +290,44 @@ export default function CriarExercicio() {
                 </p>
               )}
 
-              <button className="exercise-editor__submit" type="submit">
-                <span>Salvar exercício</span>
-                <ArrowRight aria-hidden="true" />
+              <button
+                className={`exercise-editor__submit${isCreated ? " is-created" : ""}`}
+                type="submit"
+                disabled={isSubmitting}
+              >
+                <span>
+                  {isSubmitting
+                    ? "Salvando..."
+                    : isCreated
+                      ? "Exercício criado"
+                      : "Salvar exercício"}
+                </span>
+                {isSubmitting ? (
+                  <span className="exercise-editor__submit-loader" aria-hidden="true" />
+                ) : (
+                  <ArrowRight aria-hidden="true" />
+                )}
               </button>
             </form>
           </section>
 
-          <aside className="exercise-editor__preview">
+          <aside
+            className={`exercise-editor__preview${isCreated ? " is-created" : ""}`}
+            aria-live="polite"
+          >
             <div className="exercise-editor__preview-top">
               <span className="exercise-editor__section-kicker">
                 PRÉVIA DA FICHA
               </span>
               <span className="exercise-editor__preview-index">01</span>
             </div>
+
+            {isCreated && (
+              <div className="exercise-editor__created-badge" role="status">
+                <Check aria-hidden="true" />
+                EXERCÍCIO CRIADO
+              </div>
+            )}
 
             <div className="exercise-editor__preview-mark" aria-hidden="true">
               <Dumbbell />

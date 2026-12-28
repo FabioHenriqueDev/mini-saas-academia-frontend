@@ -68,6 +68,7 @@ export default function BuscarAluno() {
   const [searchError, setSearchError] = useState("");
   const [student, setStudent] = useState<UserResponse | null>(null);
   const [isSearching, setIsSearching] = useState(false);
+  const [errorKey, setErrorKey] = useState(0);
 
   function handleCpfChange(value: string) {
     setCpf(formatCpf(value));
@@ -81,6 +82,7 @@ export default function BuscarAluno() {
 
     if (!isValidCpf(cpf)) {
       setError("Confira os números digitados e informe um CPF válido.");
+      setErrorKey((key) => key + 1);
       return;
     }
 
@@ -90,6 +92,7 @@ export default function BuscarAluno() {
 
     if (!token) {
       setSearchError("Sua sessão expirou. Entre novamente para continuar.");
+      setErrorKey((key) => key + 1);
       return;
     }
 
@@ -106,6 +109,7 @@ export default function BuscarAluno() {
           ? requestError.message
           : "Não foi possível buscar o aluno. Tente novamente.",
       );
+      setErrorKey((key) => key + 1);
     } finally {
       setIsSearching(false);
     }
@@ -158,6 +162,7 @@ export default function BuscarAluno() {
               <label htmlFor="student-cpf">CPF do aluno</label>
               <div
                 className={`student-search__input-wrap${error ? " has-error" : ""}`}
+                key={errorKey}
               >
                 <IdCard aria-hidden="true" />
                 <input
@@ -177,9 +182,10 @@ export default function BuscarAluno() {
                 <span className="student-search__input-tag">CPF</span>
               </div>
               {error ? (
-                <p className="student-search__error" id="student-cpf-error" role="alert">
-                  {error}
-                </p>
+                <div className="student-search__error-card" id="student-cpf-error" role="alert">
+                  <CircleAlert aria-hidden="true" />
+                  <p>{error}</p>
+                </div>
               ) : (
                 <p className="student-search__helper" id="student-cpf-help">
                   <LockKeyhole aria-hidden="true" />
@@ -218,6 +224,7 @@ export default function BuscarAluno() {
           <aside
             className={`student-search__result${hasResult ? " is-ready" : ""}${hasSearchError ? " has-error" : ""}`}
             aria-live="polite"
+            key={hasSearchError ? `error-${errorKey}` : "idle"}
           >
             <div className="student-search__result-top">
               <span className="student-search__section-kicker">RESULTADO</span>
@@ -276,6 +283,19 @@ export default function BuscarAluno() {
                       ? "Estamos verificando o CPF informado."
                       : "Após informar um CPF válido, os dados do aluno aparecerão aqui."}
                 </p>
+                {hasSearchError && (
+                  <button
+                    className="student-search__retry"
+                    type="button"
+                    onClick={() => {
+                      setSearchError("");
+                      document.getElementById("student-cpf")?.focus();
+                    }}
+                  >
+                    <ArrowRight aria-hidden="true" />
+                    Corrigir e tentar novamente
+                  </button>
+                )}
                 <div className="student-search__result-rule">
                   <span />
                 </div>

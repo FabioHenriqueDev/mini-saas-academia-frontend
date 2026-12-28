@@ -1,8 +1,8 @@
 .ironcore-app-shell {
   display: flex;
   width: 100%;
-  min-height: 100vh;
-  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   color: #fff;
   background: #050505;
@@ -457,6 +457,9 @@
 @media (max-width: 760px) {
   .ironcore-app-shell {
     flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
     overflow: auto;
   }
 

@@ -8,7 +8,8 @@
 }
 
 .lumina-sidebar {
-  position: relative;
+  position: sticky;
+  top: 0;
   isolation: isolate;
   display: flex;
   width: 272px;
@@ -111,22 +112,11 @@
 }
 
 .lumina-sidebar__brand-mark {
-  position: relative;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  border-radius: 50%;
-  background: linear-gradient(135deg, #f97316, #f59e0b);
-  box-shadow: 0 0 24px rgba(249, 115, 22, 0.24);
-}
-
-.lumina-sidebar__brand-mark span {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #080808;
+  width: 220px;
+  height: 82px;
+  object-fit: cover;
+  object-position: center 50%;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.32));
 }
 
 .lumina-sidebar__brand-name {
@@ -423,6 +413,8 @@
 
 @media (max-width: 760px) {
   .lumina-sidebar {
+    position: relative;
+    top: auto;
     width: 100%;
     min-width: 0;
     height: auto;
@@ -441,8 +433,8 @@
   }
 
   .lumina-sidebar__brand-mark {
-    width: 29px;
-    height: 29px;
+    width: 176px;
+    height: 66px;
   }
 
   .lumina-sidebar__brand-name {

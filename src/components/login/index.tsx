@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  Dumbbell,
   Mail,
   Lock,
   Eye,
@@ -11,6 +10,7 @@ import { requestLogin } from "../../services/login/login";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { requestMe } from "../../services/me/me";
+import brandLogo from "../../assets/Gemini_Generated_Image.png";
 
 export default function Login() {
   const ctx = useAuth()
@@ -119,12 +119,11 @@ export default function Login() {
 
       <div className="relative z-10 w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mb-5 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white shadow-[0_0_40px_rgba(249,115,22,0.28)] ring-1 ring-white/30">
-            <Dumbbell size={28} strokeWidth={2} />
-          </div>
-          <h1 className="text-3xl font-medium tracking-tighter text-white">
-            IRON<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">CORE</span>
-          </h1>
+          <img
+            className="mx-auto mb-5 h-28 w-[360px] max-w-full object-cover object-center"
+            src={brandLogo}
+            alt="Ironcore"
+          />
           <p className="mt-2 text-sm font-medium text-white/60">
             Performance, disciplina e evolução.
           </p>
@@ -262,7 +261,17 @@ export default function Login() {
             </form>
 
             <div className="mt-6 border-t border-white/10 pt-5 text-center">
-              <p className="text-xs text-white/40">
+              <p className="text-sm text-white/60">
+                Ainda não tem uma conta?{" "}
+                <button
+                  type="button"
+                  onClick={() => navigate("/register")}
+                  className="cursor-pointer font-medium text-orange-300 transition-colors hover:text-amber-200"
+                >
+                  Cadastre-se
+                </button>
+              </p>
+              <p className="mt-2 text-xs text-white/40">
                 Acesso exclusivo para alunos e profissionais.
               </p>
             </div>

@@ -15,6 +15,7 @@ import { useAuth } from "../../contexts/AuthContext";
 import { useEffect, useRef, useState } from "react";
 import AccountSettingsModal from "../account/AccountSettingsModal";
 import { useNavigate } from "react-router-dom";
+import brandLogo from "../../assets/Gemini_Generated_Image.png";
 
 const personalNavigationItems: {
   label: string;
@@ -108,10 +109,11 @@ export default function Sidebar() {
                 : "Ironcore, ir para meus exercícios"
             }
           >
-            <span className="lumina-sidebar__brand-mark" aria-hidden="true">
-              <span />
-            </span>
-            <span className="lumina-sidebar__brand-name">Ironcore</span>
+            <img
+              className="lumina-sidebar__brand-mark"
+              src={brandLogo}
+              alt=""
+            />
           </NavLink>
 
           <div className="lumina-sidebar__section-label">Menu principal</div>

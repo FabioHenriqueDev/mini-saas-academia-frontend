@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Dumbbell,
   User,
   Mail,
   Lock,
@@ -11,6 +10,7 @@ import {
   FileText,
 } from "lucide-react";
 import { requestRegister } from "../../services/criar_conta/criar-conta";
+import brandLogo from "../../assets/Gemini_Generated_Image.png";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -116,12 +116,11 @@ export default function Register() {
 
       <div className="relative z-10 w-full max-w-lg">
         <div className="mb-7 text-center">
-          <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-tr from-orange-500 to-amber-500 text-white shadow-[0_0_36px_rgba(249,115,22,0.28)] ring-1 ring-white/30">
-            <Dumbbell size={26} strokeWidth={2} />
-          </div>
-          <h1 className="text-3xl font-medium tracking-tighter text-white">
-            IRON<span className="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-300">CORE</span>
-          </h1>
+          <img
+            className="mx-auto mb-4 h-28 w-[360px] max-w-full object-cover object-center"
+            src={brandLogo}
+            alt="Ironcore"
+          />
           <p className="mt-2 text-sm font-medium text-white/60">
             Performance, disciplina e evolução.
           </p>
